@@ -1,0 +1,2 @@
+- ファイルを開く時に新しいタブで開く
+  - workbench.editor.enablePreview": false
