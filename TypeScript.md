@@ -1,0 +1,6 @@
+- vue componentでthis.$emitしても動作してくれない
+  - @Emit('eventName')を付与したmethodが動いてくれるらしい
+  - returnした値が親に伝播するらしい
+  - Emitはimportする必要あり
+- console.log are not allowed
+  - tslint.jsonに「"no-console": false,」を追加
