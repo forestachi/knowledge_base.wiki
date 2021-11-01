@@ -109,6 +109,8 @@
   - install to ubuntu 16.04
     - https://dotnet.microsoft.com/download/linux-package-manager/ubuntu16-04/sdk-2.1.604
 
+- Timer Triggerのfunctionを起動
+  - curl "http://localhost:7072/admin/functions/functionName" -X POST -d '{}' -H "Content-Type: application/json"
 
 # Blob Storage
 - BlobStorageのファイル名やコンテナ名は大文字NG
@@ -188,7 +190,7 @@
 - Face API
   - reference
     - https://westus.dev.cognitive.microsoft.com/docs/services/563879b61984550e40cbbe8d/operations/563879b61984550f30395250
-
+    - 今の最新版ではマスク判定もできる
   - Japan East - japaneast.api.cognitive.microsoft.com
     - create persongroup(PUT)
       - https://[location].api.cognitive.microsoft.com/face/v1.0/persongroups/{personGroupId}
@@ -204,6 +206,9 @@
     - request headers
       - Ocp-Apim-Subscription-Key
 
+# Key Vault
+Key VaultのsaecretをCLIで追加
+az keyvault secret set --name hoge --vault-name hogehoge --value MyVault
 
 # Stream Analytics
 - Stream AnalyticsのoutputにAzure Functionsを指定できるらしい
