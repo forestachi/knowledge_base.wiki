@@ -1,5 +1,4 @@
-- Git Gui起動時にスペルチェック機能が使えないエラー
-  - 編集→オプション→スペルチェック辞書をnoneにする
+## CLI
 
 - install
 ```SHell
@@ -39,7 +38,7 @@ git checkout -b other_branch origin/other_branch
 - git pull -> fetch and merge 
   - https://qiita.com/ota42y/items/e082d64f3f8b424e9b7d
 
-# etc
+### etc
 ```
 # 消されたremote branchをlocalでも削除
 git fetch --prune
@@ -48,3 +47,11 @@ git reset --hard origin/xxx
 # show current branch
 git branch --contains
 ```
+
+## GUI
+- 起動時にスペルチェック機能が使えないエラー
+  - 編集→オプション→スペルチェック辞書をnoneにする
+
+## Github
+- markdownのcheckbox
+  - `[x]`
