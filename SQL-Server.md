@@ -1,28 +1,8 @@
 # SQL Server
-- テーブル定義を調べる
-```
-exec sp_columns @table_name = 'table_name', @table_owner ='dbo'
-```
 
-- TEXT列にSQL文でデータを投入できない？
+## Query
 
-- down castしないと演算結果がおかしくなることがある
-```
-cast(id as smallint) + 1000
-```
-
-- dockerのsqlcmdを使う
-```Shell
-docker-compose exec db /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P "password" -Q "query"
-```
-
-- pk名を調べるクエリ
-```SQL
-SELECT name  
-FROM sys.key_constraints  
-WHERE type = 'PK' AND OBJECT_NAME(parent_object_id) = N'table_name';  
-```
-  - https://docs.microsoft.com/ja-jp/sql/relational-databases/tables/delete-primary-keys?view=sql-server-2017
+### DDL
 
 - add primary key
   - https://docs.microsoft.com/ja-jp/sql/relational-databases/tables/create-primary-keys?view=sql-server-2017
@@ -40,33 +20,71 @@ col_name int identity(a, b) # aから始まりbずつ増える
 )
 ```
 
+- 列追加
+  - https://docs.microsoft.com/ja-jp/sql/relational-databases/tables/add-columns-to-a-table-database-engine?view=sql-server-2017
+```SQL
+alter table table_name add column_name nvarchar(2) null;
+```
+
+- 列名変更
+  - https://docs.microsoft.com/ja-jp/sql/relational-databases/tables/rename-columns-database-engine?view=sql-server-2017
+```SQL
+exec sp_rename 'table_name.column_name', 'new_column_name', 'COLUMN';
+```
+
+- drop primary key
+  - https://sql-oracle.com/sqlserver/?p=414
+  - 制約名がわからないと消せない
+    - http://stdman.blogspot.com/2009/07/sql-server.html
+  - drop tableした方が早そう
+```SQL
+alter table table_name drop constraint primary_key_name
+```
+
+### etc
+- テーブル定義を調べる
+```
+exec sp_columns @table_name = 'table_name', @table_owner ='dbo'
+```
+
+- TEXT列にSQL文でデータを投入できない？
+
+- down castしないと演算結果がおかしくなることがある
+```
+cast(id as smallint) + 1000
+```
+
+- pk名を調べるクエリ
+```SQL
+SELECT name  
+FROM sys.key_constraints  
+WHERE type = 'PK' AND OBJECT_NAME(parent_object_id) = N'table_name';  
+```
+  - https://docs.microsoft.com/ja-jp/sql/relational-databases/tables/delete-primary-keys?view=sql-server-2017
+
 - テーブルの制約
 ```SQL
 sp_help user_information
 ```
 
-- 列追加
-```SQL
-alter table table_name add column_name nvarchar(2) null;
-```
-  - https://docs.microsoft.com/ja-jp/sql/relational-databases/tables/add-columns-to-a-table-database-engine?view=sql-server-2017
+- indexの確認
+  - `select * from sys.indexes where object_id = (select object_id from sys.objects where name = 'table_name' and type = 'U');`
 
-- 列名変更
-```SQL
-exec sp_rename 'table_name.column_name', 'new_column_name', 'COLUMN';
-```
-  - https://docs.microsoft.com/ja-jp/sql/relational-databases/tables/rename-columns-database-engine?view=sql-server-2017
+- uniqueの確認
+  - `select * from sys.default_constraints where parent_object_id = (select object_id from sys.objects where type = 'U' and name = 'table_name');"`
 
-- drop primary key
-```SQL
-alter table table_name drop constraint primary_key_name
-```
-  - https://sql-oracle.com/sqlserver/?p=414
-  - 制約名がわからないと消せない
-    - http://stdman.blogspot.com/2009/07/sql-server.html
-  - drop tableした方が早そう
+- 実行計画の表示
+  - 簡易的なもの
+    - 'set showplan_text on;`
+  - 詳しいもの
+    - `set statistics profile on;`
 
-# エラー関連
+- indexについて
+  - 公式のわかりやすい資料は見つけられていない
+  - clustered index scanは遅いらしい(Table Scanに近い？
+    - https://www.slideshare.net/hamu502/sql-server-102391836
+
+#### エラー関連
 - delete文がコケる
 ```SQL
 DELETE failed because the following SET options have incorrect settings: 'QUOTED_IDENTIFIER'. Verify that SET options are correct for use with indexed views and/or indexes on computed columns and/or filtered indexes and/or query notifications and/or XML data type methods and/or spatial index operations.
@@ -75,3 +93,9 @@ DELETE failed because the following SET options have incorrect settings: 'QUOTED
 ```
 SET QUOTED_IDENTIFIER OFF
 ```
+
+## sqlcmd
+- -yで文字数指定しないと結果が途中で切れる
+  - -yは-W(column width)と共存できない
+- dockerのsqlcmdを実行
+  - docker-compose exec db /opt/mssql-tools/bin/sqlcmd -W -S localhost -U SA -P "password" -d "database" -Q "query"
