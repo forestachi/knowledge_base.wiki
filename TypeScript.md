@@ -4,3 +4,5 @@
   - Emitはimportする必要あり
 - console.log are not allowed
   - tslint.jsonに「"no-console": false,」を追加
+- ts-nodeをtsc-watchにすると少しだけメモリ消費量が減る？
+  - jsの監視をしない分だけ軽い？
