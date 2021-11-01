@@ -43,6 +43,10 @@ curl "http://localhost:7071/admin/functions/functionName" -X POST -d '{}' -H "Co
   - commentFormatのコメントが書いてある行の警告を無視する
   - https://checkstyle.sourceforge.io/config_filters.html#SuppressWithNearbyCommentFilter
 
+# CSV
+- orangesignalとsupercsvはどっちがいい？
+  - http://orangesignal.github.io/orangesignal-csv/csv_library_feature_matrix.html
+
 # doma2
 - truncate
   - interfaceのdefault methodでクエリ手書きしてUpdateBuilder.execute
@@ -70,9 +74,15 @@ cd projectDir
 gradle init --type pom
 ```
 
+# IntelliJ
+- mvn testとIntelliJでall tests実行するのだと実行順序が違う模様
+
 # JDK
 - toLowerCase(Locale.ROOT)にした方が良い話
 https://engineering.linecorp.com/ja/blog/tolowercase-pitfalls-and-case-folding/
+
+# lombok
+- lombok.SneakyThrows: RuntimeExceptionにして投げなおしてくれる
 
 # maven
 - mavenでlombokを使ってcompile
@@ -87,6 +97,9 @@ https://engineering.linecorp.com/ja/blog/tolowercase-pitfalls-and-case-folding/
   - sudo apt install mavenでインストールした場合、/usr/share/maven/conf/settings.xml
     - ref https://qiita.com/nikuyoshi/items/567f78e07e5733907491
 
+- 個別にテスト＆デバッグ
+  - `mvn -Dtest=MySuperClassTest -Dmaven.surefire.debug test`
+
 # RxJava
 - Singleの結果を同期的に取得するにはblockingGet()を使う？
 
@@ -94,6 +107,15 @@ https://engineering.linecorp.com/ja/blog/tolowercase-pitfalls-and-case-folding/
 - インストールするのはJava Extension Pack
 
 # etc
+- streamで二重ループ
+  - flatMapを使う？
+    - https://qiita.com/yamii/items/b6dcdf0b0d265e9e77ce
+    - https://qiita.com/KevinFQ/items/97137efb2159009b60e1
+    - https://teratail.com/questions/139965
+- double array to byte array
+  - https://stackoverflow.com/questions/16892580/convert-array-of-doubles-to-bytearray-in-java
+
+# other
 Java固有の話じゃないので後で別のページに移動するかも
 
 - < しか使わない派
