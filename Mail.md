@@ -1,0 +1,4 @@
+- s/mimeメールをlocalhostで受信できるか？
+  - Origami SMTPはwith SSL(STARTTLS)らしい
+    - https://github.com/travispessetto/OrigamiSMTP
+  - postfixからmailhogにリレーすればいい？
