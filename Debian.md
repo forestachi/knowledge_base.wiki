@@ -1,0 +1,9 @@
+- Dockerfileに下記を書き込んでbuildすると404エラー
+  - `apt-get update`
+  - `apt-get install python2 -y`
+  - `apt-get install git unzip -y`
+- 下記にすると通った
+  - `apt-get update`
+  - `apt-get install python2 -y`
+  - `apt-get update`
+  - `apt-get install git unzip -y`
