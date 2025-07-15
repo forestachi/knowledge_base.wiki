@@ -36,3 +36,8 @@ docker inspect container-name
 - コンテナを起動したままにするために「tailf /dev/null」を使うことがある
 
 - laradockのmssqlは~/laradock/dataにデータが保存され、mssql/setup.shに書いた処理(create tableとか)をやってくれるみたい。
+
+- mock server on docker
+  - prismというものが良いらしい？
+    - https://qiita.com/itouuuuuuuuu/items/f5f6dd31b9e9038e08af
+  - 同様のソフトは他にもあるので要検証
