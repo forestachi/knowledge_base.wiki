@@ -55,3 +55,12 @@ git branch --contains
 ## Github
 - markdownのcheckbox
   - `[x]`
+
+- コメントの装飾
+  - https://qiita.com/ucan-lab/items/eeef46cee4b928106d1d
+  - `> [!NOTE]`
+  - `![ask](https://img.shields.io/badge/review-ask-9b71ae.svg)`
+  - などなど
+  - saved replyに登録しておくと便利
+    - https://github.com/settings/replies
+    - コメント欄の右上の矢印アイコンから呼び出せる
