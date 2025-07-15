@@ -120,6 +120,12 @@ https://engineering.linecorp.com/ja/blog/tolowercase-pitfalls-and-case-folding/
 - 個別にテスト＆デバッグ
   - `mvn -Dtest=MySuperClassTest -Dmaven.surefire.debug test`
 
+- mvn test debug
+  - `mvn test -Dmaven.surefire.debug="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5006"`
+
+- mvn testのJUnit stacktraceを見る
+  - `mvn test -DtrimStackTrace=false`
+
 # RxJava
 - Singleの結果を同期的に取得するにはblockingGet()を使う？
 
