@@ -1,0 +1,3 @@
+- Mockeryでモックのメソッドに特定の引数が指定された時の挙動を定義する
+  - `$mock->shouldReceive('methodName')->with(1)->andReturn('returnValue');`
+  - https://readouble.com/mockery/1.0/ja/argument_validation.html
