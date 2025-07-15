@@ -38,6 +38,14 @@ git checkout -b other_branch origin/other_branch
 - git pull -> fetch and merge 
   - https://qiita.com/ota42y/items/e082d64f3f8b424e9b7d
 
+- gitのユーザーが変わってclone, pullなどでUnauthorizeになった時は、.git-credentialsを削除してpullとかし直す(windows only)
+
+- 直前のコミットコメント修正
+  - `git commit —amend`
+  - https://docs.github.com/ja/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/changing-a-commit-message
+  - 2つ前以前になるとrebaseが必要になるそう
+    - https://web-engineer-wiki.com/git/commit-message-fix/
+
 ### etc
 ```
 # 消されたremote branchをlocalでも削除
