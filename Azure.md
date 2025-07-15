@@ -112,8 +112,44 @@
 - localhostでTimer Triggerのfunctionを起動
   - `curl "http://localhost:7072/admin/functions/functionName" -X POST -d '{}' -H "Content-Type: application/json"`
 
-- KQL
-  - https://ascii.jp/elem/000/004/040/4040588/
+## KQL(Kusto)
+- https://ascii.jp/elem/000/004/040/4040588/
+- Log Analyticsで使うクエリ言語？
+- 色々まとめ
+  - https://qiita.com/smallpalace/items/a9329db15a6ca6eaf579
+- KQLの例
+  - Azure Functionの場合、requestsやtracesという名前のテーブルにログが入っている。
+
+```sql
+requests
+| project
+  timestamp,
+  id,
+  operation_Name,
+  success,
+  resultCode,
+  duration,
+  operation_Id,
+  cloud_RoleName,
+  invocationId=customDimensions['InvocationId']
+| where timestamp > datetime('2022-04-18 04:19:00') and timestamp < datetime('2022-04-18 04:22:00')
+| where cloud_RoleName =~ 'function-app-name' and operation_Name =~ 'functionName'
+| order by timestamp desc
+| take 20
+```
+
+```sql
+traces
+| where timestamp > datetime('2022-04-18 00:19:00')
+| where operation_Id == 'xxx'
+```
+
+```sql
+traces
+| where operation_Name =~ 'functionName'
+| where message has "xxx"
+| where timestamp > ago(30d)
+```
 
 ## CLI
 - Function Appの環境変数設定
@@ -145,6 +181,9 @@ az functionapp config appsettings set --name xxx --resource-group xxx --settings
 - ブロック BLOB には、約 4.7 TB までのテキストとバイナリ データが格納されます。 ブロック BLOB は、個別に管理できるデータ ブロックで構成されます。
   - block blob == 1ファイルっていうイメージ？
     - https://docs.microsoft.com/ja-jp/azure/storage/blobs/storage-blobs-introduction
+
+- ディレクトリ内のファイルを全て消す
+  - `az storage blob delete-batch -s customer-images --pattern dirName/*`
 
 # Event Hub
 - event hubからblob storageへデータを送るには、event hub captureというものを使って送るらしい
@@ -228,9 +267,42 @@ az functionapp config appsettings set --name xxx --resource-group xxx --settings
     - request headers
       - Ocp-Apim-Subscription-Key
 
+
+# front door
+- キャッシュをパージする
+  - `az login`
+  - `az account set --subscription subscriptionname`
+  - `az network front-door purge-endpoint --content-paths /path/* --name front-door-name --resource-group rg`
+
 # Key Vault
 - Key VaultのsaecretをCLIで追加
   - `az keyvault secret set --name hoge --vault-name hogehoge --value MyVault`
+
+
+# Queue Storage
+- 事前準備 for localhost(use emulator)
+  - on Git Bash
+    - `export AZURE_STORAGE_CONNECTION_STRING="DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;QueueEndpoint=http://127.0.0.1:10001/devstoreaccount1;"`
+  - on command prompt
+    - `set AZURE_STORAGE_CONNECTION_STRING=DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;QueueEndpoint=http://127.0.0.1:10001/devstoreaccount1;`
+
+- キューの一覧取得
+  - `az storage queue list`
+
+- キューの内容をデキューしないで取得
+  - `az storage message peek --queue-name queuename`
+  - デキューする場合はgetコマンド?
+
+- CLIでキューメッセージ送信
+  - `az storage queue create --name queuename`
+  - `az storage message put --content $(echo -n '{ "hoge": 1 }' | base64 -w 0) --queue-name queuename`
+
+- キューメッセージクリア
+  - `az storage message clear --queue-name queue-name`
+
+- キュー削除
+  - `az storage queue delete -n queue-name --fail-not-exist`
+
 
 # Stream Analytics
 - Stream AnalyticsのoutputにAzure Functionsを指定できるらしい
