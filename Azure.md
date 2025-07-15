@@ -112,6 +112,28 @@
 - localhostでTimer Triggerのfunctionを起動
   - `curl "http://localhost:7072/admin/functions/functionName" -X POST -d '{}' -H "Content-Type: application/json"`
 
+- KQL
+  - https://ascii.jp/elem/000/004/040/4040588/
+
+## CLI
+- Function Appの環境変数設定
+
+```
+az login
+az account set --subscription xxx
+az functionapp config appsettings list --name xxx --resource-group xxx --query "[? contains(name,'xxx')]" --output table
+az functionapp config appsettings set --name xxx --resource-group xxx --settings "xxx=xxx" --query "[? contains(name,'xxx')]" --output table
+
+# setのパラメータにもqueryを指定した方がset後の出力がスッキリする
+az functionapp config appsettings set --name xxx --resource-group xxx --settings "xxx=xxx" --query "[? contains(name,'xxx')]" --output table
+```
+
+- azure monitor
+  - `az monitor app-insights query --apps xxx --analytics-query "requests | project timestamp, id, operation_Name, invocationId=customDimensions['InvocationId'] | take 20" --output jsonc`
+  - appsに渡す値はapplication insightsのapi accessのところに書いてある
+  - 初回実行時にextensionをインストールするように言われる
+    - `The command requires the extension application-insights. Do you want to install it now? The command will continue to run after the extension is installed. (Y/n): `
+
 # Blob Storage
 - BlobStorageのファイル名やコンテナ名は大文字NG
   - https://docs.microsoft.com/ja-jp/azure/architecture/best-practices/naming-conventions
