@@ -1,5 +1,9 @@
 # SQL Server
 
+## docker compose
+- `docker-compose exec db /opt/mssql-tools/bin/sqlcmd -W -S localhost -U SA -P "password" -d "databasename"`
+- `docker-compose exec db /opt/mssql-tools/bin/sqlcmd -W -S localhost -U SA -P "password" -d "databasename" -Q “query”`
+
 ## Query
 
 ### DDL
@@ -73,6 +77,15 @@ sp_help user_information
 - uniqueの確認
   - `select * from sys.default_constraints where parent_object_id = (select object_id from sys.objects where type = 'U' and name = 'table_name');"`
 
+- 外部キー情報確認
+  `select fk.name, fkc.constraint_column_id, pt.name, pc.name, rt.name, rc.name from sys.foreign_keys fk join sys.foreign_key_columns fkc on fk.object_id = fkc.constraint_object_id join sys.tables pt on fkc.parent_object_id = pt.object_id join sys.columns pc on fkc.parent_object_id = pc.object_id and fkc.parent_column_id = pc.column_id join sys.tables rt on fkc.referenced_object_id = rt.object_id join sys.columns rc on fkc.referenced_object_id = rc.object_id and fkc.referenced_column_id = rc.column_id where pt.name = 'table_name_from';`
+
+- indexの対象列の確認
+  - `select si.object_id, si.name, si.index_id, sic.column_id, sc.name from sys.indexes si left outer join sys.index_columns sic on si.object_id = sic.object_id and si.index_id = sic.index_id left outer join sys.columns sc on si.object_id = sc.object_id and sic.column_id = sc.column_id where si.object_id = (select object_id from sys.objects where name = 'table_name') and si.name = 'index_name';`
+
+- デフォルト制約確認
+  - `select * from sys.default_constraints where parent_object_id = (select object_id from sys.objects where type = 'U' and name = 'table_name');`
+
 - 実行計画の表示
   - 簡易的なもの
     - 'set showplan_text on;`
@@ -86,6 +99,10 @@ sp_help user_information
     - 末端のnodeに実データが入っているらしい？
       - https://learn.microsoft.com/ja-jp/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described?view=sql-server-ver16
       - https://qiita.com/fuk101/items/2e6a225a97a14f0f2850#%E3%82%A4%E3%83%B3%E3%83%87%E3%83%83%E3%82%AF%E3%82%B9%E3%81%AE%E7%A8%AE%E9%A1%9E
+
+- 暗号化列の値をwhereに入れる時は変数を使う
+  - `declare @hoge nvarchar(18) ='0399999999'`
+  - `select * from table_name where phone_number = @hoge;`
 
 #### エラー関連
 - delete文がコケる
