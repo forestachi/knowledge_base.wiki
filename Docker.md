@@ -25,6 +25,10 @@ ERROR: Couldn't connect to Docker daemon at http+docker://localhost - is it runn
 ```
 ERROR: Version in "./docker-compose.yml" is unsupported.
 ```
+- docker compose buildでエラー その2
+  - `failed to solve: process "/bin/sh -c yum update -y &&     yum clean all" did not complete successfully: exit code: 139`
+  - 139で落ちるのは古いOSでvsyscallを使っている＆それが無効になっているせい？
+    - https://qiita.com/nakat-t/items/271071eeb0c0c9143396
 
 # etc
 
