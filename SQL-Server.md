@@ -83,6 +83,9 @@ sp_help user_information
   - 公式のわかりやすい資料は見つけられていない
   - clustered index scanは遅いらしい(Table Scanに近い？
     - https://www.slideshare.net/hamu502/sql-server-102391836
+    - 末端のnodeに実データが入っているらしい？
+      - https://learn.microsoft.com/ja-jp/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described?view=sql-server-ver16
+      - https://qiita.com/fuk101/items/2e6a225a97a14f0f2850#%E3%82%A4%E3%83%B3%E3%83%87%E3%83%83%E3%82%AF%E3%82%B9%E3%81%AE%E7%A8%AE%E9%A1%9E
 
 #### エラー関連
 - delete文がコケる
