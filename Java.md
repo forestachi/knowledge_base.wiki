@@ -77,6 +77,26 @@ gradle init --type pom
 # IntelliJ
 - mvn testとIntelliJでall tests実行するのだと実行順序が違う模様
 
+# jackson
+- jacksonでenumのvalueをjsonに出力したい場合、(private fieldの)valueに@JsonValueを付与する。
+
+```Java
+import com.fasterxml.jackson.annotation.JsonValue;
+
+public enum HogeEnum {
+    HOGE("1"),
+    FUGA("2"),
+    PIYO("3");
+
+    @JsonValue
+    private String value;
+
+    private HogeEnum(String value) {
+        this.value = value;
+    }
+}
+```
+
 # JDK
 - toLowerCase(Locale.ROOT)にした方が良い話
 https://engineering.linecorp.com/ja/blog/tolowercase-pitfalls-and-case-folding/
@@ -114,6 +134,10 @@ https://engineering.linecorp.com/ja/blog/tolowercase-pitfalls-and-case-folding/
     - https://teratail.com/questions/139965
 - double array to byte array
   - https://stackoverflow.com/questions/16892580/convert-array-of-doubles-to-bytearray-in-java
+- JavaからWindowsが管理している証明書を参照する
+  `-Djavax.net.ssl.trustStoreType=Windows-ROOT`
+  - https://stackoverflow.com/questions/41257366/import-windows-certificates-to-java
+- Map.ofはKVがmax10個。11個以上の場合はMap.ofEntiriesを使うと良いらしい。
 
 # other
 Java固有の話じゃないので後で別のページに移動するかも
