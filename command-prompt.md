@@ -6,3 +6,7 @@
   - `netstat -ano | find "xxxx"`
   - `taskkill /f /pid yyyy`
   - https://qiita.com/opengl-8080/items/38f42dbdc1aea7c2f229
+
+## ffmpeg
+- mp4 to mov
+  - `ffmpeg -i "input.mp4" -c:v copy -c:a copy -f mov "output.mov”`
