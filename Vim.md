@@ -1,0 +1,5 @@
+- インデントをスペースにする
+  - `set expandtab`
+  - `set tabstop=2`
+  - `set shiftwidth=2`
+  - https://qiita.com/bonjin6770@github/items/ed1b8c94b36d3ed69c3b
