@@ -1,0 +1,2 @@
+- 5万スターのClaude Code Tips集、本質は2つだけ
+  - https://zenn.dev/acntechjp/articles/5409d8e2ad0767
