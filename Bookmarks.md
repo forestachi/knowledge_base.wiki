@@ -1,2 +1,6 @@
+- 入門から実践 -「🔁 ループエンジニアリング」
+  - https://qiita.com/Syoitu/items/97ed37e7ba9c38dc75d8
+- 「AI臭い文章を生成させない」ルール集。LLMに“質の高い技術文書”を書かせるスキルを技術書出版社表が公開（生成AIクローズアップ）
+  - https://www.techno-edge.net/article/2026/06/22/5209.html
 - 5万スターのClaude Code Tips集、本質は2つだけ
   - https://zenn.dev/acntechjp/articles/5409d8e2ad0767
